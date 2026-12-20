@@ -216,6 +216,10 @@
 % **************************************
 \usepackage{chapterbib}
 \usepackage[sectionbib,super,square,sort&compress]{natbib}
+\let\lnotesbibliographystyle\bibliographystyle
+\let\lnotesbibliography\bibliography
+\renewcommand{\bibliographystyle}[1]{}
+\renewcommand{\bibliography}[1]{}
 
 % **************************************
 % Math
@@ -308,5 +312,8 @@
 \printindex{org}{组织机构索引}
 
 \include{back}
+
+\lnotesbibliographystyle{unsrtnat}
+\lnotesbibliography{lnotes2}
 
 \end{document}
