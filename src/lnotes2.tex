@@ -104,14 +104,16 @@
 
 % replaced by ctexbook
 % \titleformat{\chapter}[block]{\center\Huge}{\chaptername}{20pt}{}
-\makeatletter
-\renewcommand{\tableofcontents}{%
-\setlength{\columnsep}{2.5em}
-%\setlength{\columnseprule}{.8pt}
-\begin{multicols}{2}[\chapter*{\contentsname}]%
-    \@starttoc{toc}%
-\end{multicols}}
-\makeatother
+\ifXeTeX
+  \makeatletter
+  \renewcommand{\tableofcontents}{%
+  \setlength{\columnsep}{2.5em}
+  %\setlength{\columnseprule}{.8pt}
+  \begin{multicols}{2}[\chapter*{\contentsname}]%
+      \@starttoc{toc}%
+  \end{multicols}}
+  \makeatother
+\fi
 
 % **************************************
 % Format
